@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'DropIn — Kirim Teks & File Sementara')</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col">
     <header class="border-b border-slate-200/80 bg-white/90 backdrop-blur sticky top-0 z-20">
