@@ -5,24 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'DropIn — Kirim Teks & File Sementara')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+        }
+    </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col">
+<body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased flex flex-col">
     <header class="border-b border-slate-200/80 bg-white/90 backdrop-blur sticky top-0 z-20">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
-                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm group-hover:bg-indigo-700 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M12 12v9m0-9l-3 3m3-3l3 3"/>
-                    </svg>
-                </span>
+                <img src="{{ asset('images/logo.png') }}" alt="DropIn Logo" class="h-9 w-9 object-contain">
                 <div>
                     <span class="text-lg font-bold tracking-tight text-slate-900">DropIn</span>
                     <span class="hidden sm:inline-block ml-2 text-xs font-medium text-slate-500">Transfer Cepat Tanpa Login</span>
                 </div>
             </a>
 
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 border border-emerald-200/80">
+            <span class="inline-flex items-center gap-1.5 rounded bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 border border-emerald-200/80">
                 <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
                 Penyimpanan Privat
             </span>

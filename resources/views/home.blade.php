@@ -15,9 +15,9 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {{-- Card Ambil (Mobile-first: tampil paling atas di HP agar cepat input kode) --}}
-        <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <section class="lg:col-span-5 bg-white rounded border border-slate-200 shadow-sm p-5 sm:p-6">
             <div class="flex items-center gap-2.5 mb-4">
-                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-emerald-100 text-emerald-700">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                     </svg>
@@ -45,7 +45,7 @@
                         inputmode="text"
                         value="{{ old('code') }}"
                         placeholder="A7K9"
-                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3.5 text-center font-mono text-3xl font-bold tracking-[0.45em] uppercase text-slate-900 placeholder:text-slate-300 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        class="w-full rounded border border-slate-300 bg-slate-50 px-4 py-3.5 text-center font-mono text-3xl font-bold tracking-[0.45em] uppercase text-slate-900 placeholder:text-slate-300 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                     >
                     @error('code')
                         <p class="mt-2 text-xs font-medium text-rose-600">{{ $message }}</p>
@@ -54,7 +54,7 @@
 
                 <button
                     type="submit"
-                    class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800 active:scale-[0.99] transition cursor-pointer"
+                    class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800 active:scale-[0.99] transition cursor-pointer"
                 >
                     <span>Buka / Ambil</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -63,16 +63,16 @@
                 </button>
             </form>
 
-            <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200/70 p-3 text-xs text-slate-600 leading-relaxed">
+            <div class="mt-4 rounded bg-slate-50 border border-slate-200/70 p-3 text-xs text-slate-600 leading-relaxed">
                 Kode hanya menggunakan huruf <span class="font-mono font-semibold text-slate-800">A-Z</span> (tanpa O/I) dan angka <span class="font-mono font-semibold text-slate-800">2-9</span> agar mudah dibaca antar-layar.
             </div>
         </section>
 
         {{-- Card Kirim --}}
-        <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <section class="lg:col-span-7 bg-white rounded border border-slate-200 shadow-sm p-5 sm:p-6">
             <div class="flex items-center justify-between gap-3 mb-5">
                 <div class="flex items-center gap-2.5">
-                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700">
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-indigo-100 text-indigo-700">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
                         </svg>
@@ -89,10 +89,10 @@
                 $initialExpiry = (string) old('expires_in', '60');
             @endphp
 
-            <div id="send-error-box" class="mb-4 hidden rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-700"></div>
+            <div id="send-error-box" class="mb-4 hidden rounded border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-700"></div>
 
             @if ($errors->any() && !$errors->has('code'))
-                <div class="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-700">
+                <div class="mb-4 rounded border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-700">
                     <ul class="list-disc pl-4 space-y-1">
                         @foreach ($errors->all() as $error)
                             @if ($error !== $errors->first('code'))
@@ -114,18 +114,18 @@
                 <input type="hidden" name="type" id="transfer-type" value="{{ $initialType }}">
 
                 {{-- Tab Mode --}}
-                <div class="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+                <div class="grid grid-cols-2 gap-2 rounded bg-slate-100 p-1">
                     <button
                         type="button"
                         data-mode-btn="text"
-                        class="min-h-[44px] rounded-lg px-4 py-2 text-sm font-semibold transition cursor-pointer {{ $initialType === 'text' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900' }}"
+                        class="min-h-[44px] rounded px-4 py-2 text-sm font-semibold transition cursor-pointer {{ $initialType === 'text' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900' }}"
                     >
                         Mode Teks
                     </button>
                     <button
                         type="button"
                         data-mode-btn="file"
-                        class="min-h-[44px] rounded-lg px-4 py-2 text-sm font-semibold transition cursor-pointer {{ $initialType === 'file' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900' }}"
+                        class="min-h-[44px] rounded px-4 py-2 text-sm font-semibold transition cursor-pointer {{ $initialType === 'file' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900' }}"
                     >
                         Mode File
                     </button>
@@ -143,7 +143,7 @@
                         rows="6"
                         maxlength="50000"
                         placeholder="Tempel catatan, token, perintah terminal, atau link di sini..."
-                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        class="w-full rounded border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                     >{{ old('text_content') }}</textarea>
                 </div>
 
@@ -153,7 +153,7 @@
                     <label
                         id="drop-zone"
                         for="file-input"
-                        class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 px-4 py-7 text-center hover:border-indigo-400 hover:bg-indigo-50/40 transition cursor-pointer"
+                        class="flex flex-col items-center justify-center rounded border-2 border-dashed border-slate-300 bg-slate-50/70 px-4 py-7 text-center hover:border-indigo-400 hover:bg-indigo-50/40 transition cursor-pointer"
                     >
                         <svg class="w-9 h-9 text-slate-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
@@ -177,7 +177,7 @@
                                     class="peer sr-only"
                                     {{ $initialExpiry === (string) $minutes ? 'checked' : '' }}
                                 >
-                                <span class="flex min-h-[42px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 transition">
+                                <span class="flex min-h-[42px] items-center justify-center rounded border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 transition">
                                     {{ $label }}
                                 </span>
                             </label>
@@ -187,7 +187,7 @@
 
                 {{-- Opsi Keamanan --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                    <label class="flex items-start gap-3 rounded-xl border border-slate-200 p-3.5 cursor-pointer hover:bg-slate-50 transition">
+                    <label class="flex items-start gap-3 rounded border border-slate-200 p-3.5 cursor-pointer hover:bg-slate-50 transition">
                         <input
                             type="checkbox"
                             name="burn_after_read"
@@ -201,7 +201,7 @@
                         </span>
                     </label>
 
-                    <div class="rounded-xl border border-slate-200 p-3.5">
+                    <div class="rounded border border-slate-200 p-3.5">
                         <label for="max-downloads" class="block text-sm font-medium text-slate-800 mb-1">
                             Max downloads <span class="text-xs font-normal text-slate-500">(opsional)</span>
                         </label>
@@ -213,13 +213,13 @@
                             max="100"
                             value="{{ old('max_downloads') }}"
                             placeholder="Tak terbatas"
-                            class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                            class="w-full rounded border border-slate-300 px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                         >
                     </div>
                 </div>
 
                 {{-- Progress Bar Upload --}}
-                <div id="upload-progress-wrap" class="hidden space-y-1.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80 p-3.5">
+                <div id="upload-progress-wrap" class="hidden space-y-1.5 rounded bg-indigo-50/70 border border-indigo-200/80 p-3.5">
                     <div class="flex items-center justify-between text-xs font-medium text-indigo-800">
                         <span id="upload-progress-label">Mengunggah...</span>
                         <span id="upload-progress-pct" class="font-mono">0%</span>
@@ -232,7 +232,7 @@
                 <button
                     id="submit-btn"
                     type="submit"
-                    class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99] transition cursor-pointer"
+                    class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99] transition cursor-pointer"
                 >
                     <span>Kirim &amp; Buat Kode Akses</span>
                 </button>
