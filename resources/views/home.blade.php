@@ -62,10 +62,6 @@
                     </svg>
                 </button>
             </form>
-
-            <div class="mt-4 rounded bg-slate-50 border border-slate-200/70 p-3 text-xs text-slate-600 leading-relaxed">
-                Kode hanya menggunakan huruf <span class="font-mono font-semibold text-slate-800">A-Z</span> (tanpa O/I) dan angka <span class="font-mono font-semibold text-slate-800">2-9</span> agar mudah dibaca antar-layar.
-            </div>
         </section>
 
         {{-- Card Kirim --}}

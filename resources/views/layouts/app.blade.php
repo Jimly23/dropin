@@ -22,16 +22,8 @@
         <div class="mx-auto max-w-4xl px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
                 <img src="{{ asset('images/logo.png') }}" alt="DropIn Logo" class="h-9 w-9 object-contain">
-                <div>
-                    <span class="text-lg font-bold tracking-tight text-slate-900">DropIn</span>
-                    <span class="hidden sm:inline-block ml-2 text-xs font-medium text-slate-500">Transfer Cepat Tanpa Login</span>
-                </div>
+                <span class="text-lg font-bold tracking-tight text-slate-900">DropIn</span>
             </a>
-
-            <span class="inline-flex items-center gap-1.5 rounded bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 border border-emerald-200/80">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                Penyimpanan Privat
-            </span>
         </div>
     </header>
 
